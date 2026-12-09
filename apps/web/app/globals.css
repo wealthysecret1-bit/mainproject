@@ -4,6 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: P and S, a calculator hero fits any fintech; made the figure itself the sign (amber board digits that tick to the server's answer) and told the page as the four records an order passes through */
 /* Hallmark · waive 64 · Chivo Mono sets every label, caption and table head · mono is the Wayfind material, the board face of this markets page */
 /* Hallmark · waive 44c · the Calculators and Disclosures pages open on a short heading and the first calculator or clause inside the first screen · each page is a reference list, so the illustrations and disclosures start at once */
+/* Hallmark · waive 28b · the scenario film video has its poster as the film-frame background, a 4:5 still on phones and a 16:9 still on desktop · one poster attribute cannot switch by screen width */
 /* Hallmark · dismissed 23 · amber display figures sit only on the ink plates · Wayfind sets figures on ink in amber, the board's own colour for a number */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -144,6 +145,63 @@ h1 {
   color: var(--color-accent);
   text-decoration: underline;
   text-decoration-thickness: 2px;
+}
+
+/* phone menu: hidden until the nav links are */
+.nav {
+  position: relative;
+}
+.nav-menu {
+  display: none;
+}
+.nav-menu summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: var(--rule-bar) solid var(--color-ink);
+  font: 800 var(--text-sm) / 1 var(--font-body);
+  list-style: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nav-menu summary::-webkit-details-marker {
+  display: none;
+}
+.nav-menu summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.nav-menu[open] summary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.nav-menu-panel {
+  position: absolute;
+  top: calc(100% + var(--space-xs));
+  left: calc(-1 * var(--rule-bar));
+  right: calc(-1 * var(--rule-bar));
+  display: grid;
+  padding: var(--space-sm) var(--space-lg) var(--space-lg);
+  border: var(--rule-bar) solid var(--color-ink);
+  background: var(--color-paper-3);
+}
+.nav-menu-panel a:not(.btn) {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  font-weight: 500;
+  font-size: var(--text-lg);
+  text-decoration: none;
+}
+.nav-menu-panel a:not(.btn):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -3px;
+}
+.nav-menu-panel .btn {
+  margin-top: var(--space-lg);
+  min-height: 52px;
 }
 
 /* ── hero ── */
@@ -956,6 +1014,7 @@ html:not(.js) .route-stage h3 {
   border: var(--rule-bar) solid var(--color-ink-rule);
   aspect-ratio: 16 / 9;
   overflow: clip;
+  background: var(--poster) center / cover no-repeat;
 }
 .film-frame video {
   display: block;
@@ -1128,6 +1187,17 @@ html:not(.js) .route-stage h3 {
   .nav .btn-nav {
     margin-left: auto;
   }
+  .nav-menu {
+    display: block;
+  }
+  .nav-wrap {
+    /* solid strip so scrolling text never shows around the plate; ends where the pinned receipt starts */
+    background: var(--color-paper);
+    padding-bottom: var(--space-xs);
+  }
+  .nav {
+    gap: var(--space-sm);
+  }
   .hero {
     min-height: 0;
     padding-block: var(--space-xl) var(--space-2xl);
@@ -1174,7 +1244,7 @@ html:not(.js) .route-stage h3 {
   }
   .route-stage,
   .route-stage:first-child {
-    min-height: 44svh;
+    min-height: 30svh;
     align-content: center;
     padding-top: 0;
   }
@@ -1186,8 +1256,18 @@ html:not(.js) .route-stage h3 {
   .plate-figs {
     grid-template-columns: minmax(0, 1fr);
   }
-  .receipt-track li {
-    font-size: 0.75rem;
+  .nav .btn-nav {
+    display: none; /* the menu carries it on phones */
+  }
+  .nav-menu {
+    margin-left: auto;
+  }
+  .film-frame {
+    aspect-ratio: 4 / 5;
+    background-image: var(--poster-tall);
+  }
+  .nav {
+    padding-left: var(--space-md);
   }
   .pic-pair {
     gap: var(--space-sm);

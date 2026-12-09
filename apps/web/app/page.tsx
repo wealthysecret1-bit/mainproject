@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { FilmLoop } from "../components/FilmLoop";
 import { OrderRoute, type Stage } from "../components/OrderRoute";
@@ -137,20 +138,20 @@ export default function Home() {
             <div className="board-pics">
               <figure className="pic">
                 <div className="frame frame-tall" data-slot="metal" data-alt="Gold bars or coins, stamped with weight and purity">
-                  <img src="/img/400-oz-gold-bars-ab-01.jpg" alt="Stacked gold bars stamped with their weight and purity" width={1920} height={1280} loading="lazy" style={{ objectPosition: "40% 50%" }} />
+                  <Image src="/img/400-oz-gold-bars-ab-01.jpg" alt="Stacked gold bars stamped with their weight and purity" fill sizes="(max-width: 60rem) 100vw, 560px" style={{ objectPosition: "40% 50%" }} />
                 </div>
                 <figcaption>Gold, stamped with its weight and purity. Every metal price we show carries its source and time.</figcaption>
               </figure>
               <div className="pic-pair">
                 <figure className="pic">
                   <div className="frame frame-sq" data-slot="coin-gold" data-alt="A historic Indian gold coin">
-                    <img src="/img/gold-dinar.jpg" alt="A Gupta-era gold dinar showing a horseman" width={1600} height={1046} loading="lazy" style={{ objectPosition: "22% 50%" }} />
+                    <Image src="/img/gold-dinar.jpg" alt="A Gupta-era gold dinar showing a horseman" fill sizes="(max-width: 60rem) 50vw, 280px" style={{ objectPosition: "22% 50%" }} />
                   </div>
                   <figcaption>Gold dinar, Gupta period, 5th century.</figcaption>
                 </figure>
                 <figure className="pic">
                   <div className="frame frame-sq" data-slot="coin-silver" data-alt="Historic Indian silver rupee coins">
-                    <img src="/img/two-silver-rupee-coins-from-the-bengal.jpg" alt="Two silver rupee coins held between fingers" width={1920} height={1760} loading="lazy" />
+                    <Image src="/img/two-silver-rupee-coins-from-the-bengal.jpg" alt="Two silver rupee coins held between fingers" fill sizes="(max-width: 60rem) 50vw, 280px" />
                   </div>
                   <figcaption>Silver rupees, Calcutta mint, 18th century.</figcaption>
                 </figure>
@@ -211,7 +212,7 @@ export default function Home() {
         <div className="container who-grid">
           <figure className="pic who-pic">
             <div className="frame frame-wide" data-slot="partner" data-alt="Hands at work on precious metal, or the partner's vault">
-              <img src="/img/goldsmith.jpg" alt="A goldsmith's hands engraving a ring at a wooden bench" width={1920} height={1080} loading="lazy" style={{ objectPosition: "50% 40%" }} />
+              <Image src="/img/goldsmith.jpg" alt="A goldsmith's hands engraving a ring at a wooden bench" fill sizes="(max-width: 60rem) 100vw, 720px" style={{ objectPosition: "50% 40%" }} />
             </div>
             <figcaption>A goldsmith engraving a ring, Goa.</figcaption>
           </figure>
@@ -259,8 +260,8 @@ export default function Home() {
             </Link>
           </div>
           <FilmLoop
-            src="/film/scenario-board.mp4"
-            poster="/film/scenario-board.jpg"
+            wide={{ src: "/film/scenario-board.mp4", poster: "/film/scenario-board.jpg" }}
+            tall={{ src: "/film/scenario-board-portrait.mp4", poster: "/film/scenario-board-portrait.jpg" }}
             label="₹50,000 now and ₹5,000 a month for five years, drawn in falling, flat and rising markets. Illustration only."
           />
         </div>

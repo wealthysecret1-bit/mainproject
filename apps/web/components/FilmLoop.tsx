@@ -7,7 +7,10 @@ import { useEffect, useRef, useState } from "react";
  * the visitor has not asked for reduced motion; without script the poster (the
  * film's final frame) stands in. A visible button pauses and resumes it.
  */
-export function FilmLoop({ src, poster, label }: { src: string; poster: string; label: string }) {
+type Cut = { src: string; poster: string };
+
+/** `wide` is the 16:9 cut; `tall` is the 4:5 cut phones get, so the figures stay readable. */
+export function FilmLoop({ wide, tall, label }: { wide: Cut; tall: Cut; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [held, setHeld] = useState(false);
   const [canPlay, setCanPlay] = useState(false);
@@ -38,8 +41,12 @@ export function FilmLoop({ src, poster, label }: { src: string; poster: string; 
 
   return (
     <figure className="film">
-      <div className="film-frame">
-        <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" aria-label={label} width={1600} height={900} />
+      {/* Poster is the frame's background, so phones and desktops each get their own; preload="none" keeps it showing until play. */}
+      <div className="film-frame" style={{ "--poster": `url(${wide.poster})`, "--poster-tall": `url(${tall.poster})` } as React.CSSProperties}>
+        <video ref={ref} muted loop playsInline preload="none" aria-label={label}>
+          <source src={tall.src} type="video/mp4" media="(max-width: 40rem)" />
+          <source src={wide.src} type="video/mp4" />
+        </video>
       </div>
       <figcaption>
         <span>{label}</span>

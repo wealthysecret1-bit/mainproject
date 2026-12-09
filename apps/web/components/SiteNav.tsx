@@ -1,4 +1,12 @@
 import Link from "next/link";
+import { NavMenu } from "./NavMenu";
+
+const LINKS = [
+  { href: "/#investments", label: "Investments" },
+  { href: "/#how", label: "How it works" },
+  { href: "/calculators", label: "Calculators" },
+  { href: "/disclosures", label: "Disclosures" },
+];
 
 export function SiteNav() {
   return (
@@ -9,14 +17,16 @@ export function SiteNav() {
             WealthySecret
           </Link>
           <nav aria-label="Main" className="nav-links">
-            <Link href="/#investments">Investments</Link>
-            <Link href="/#how">How it works</Link>
-            <Link href="/calculators">Calculators</Link>
-            <Link href="/disclosures">Disclosures</Link>
+            {LINKS.map((l) => (
+              <Link key={l.href} href={l.href}>
+                {l.label}
+              </Link>
+            ))}
           </nav>
           <Link href="/calculators" className="btn btn-nav">
             Try a calculator
           </Link>
+          <NavMenu links={LINKS} />
         </div>
       </div>
     </header>

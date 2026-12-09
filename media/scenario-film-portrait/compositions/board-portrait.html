@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face { font-family: "Chivo Mono"; src: url("assets/fonts/chivo-mono-400.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Chivo Mono"; src: url("assets/fonts/chivo-mono-500.woff2") format("woff2"); font-weight: 500; }
+    @font-face { font-family: "Chivo Mono"; src: url("assets/fonts/chivo-mono-800.woff2") format("woff2"); font-weight: 800; }
+    #root {
+      position: absolute; inset: 0;
+      --ink: #0a0d13; --ink-rule: #34383f; --paper: #edf0f4; --soft: #a9afb9; --amber: #f4b522; --cobalt: #2055e1;
+      background: var(--ink); color: var(--paper);
+      font-family: "Chivo Mono", monospace; font-variant-numeric: tabular-nums;
+    }
+    #board-title { position: absolute; left: 80px; top: 88px; font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    #board-month { position: absolute; left: 80px; top: 172px; font-size: 36px; font-weight: 500; color: var(--soft); }
+    #board-month b { color: var(--paper); font-weight: 800; }
+    #board-chart { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; }
+    .g { stroke: var(--ink-rule); stroke-width: 2; }
+    .gl { fill: var(--soft); font: 500 28px "Chivo Mono", monospace; }
+    .axis { stroke: var(--paper); stroke-width: 3; }
+    .ln { fill: none; stroke-width: 6; stroke-linejoin: round; stroke-linecap: square; }
+    #ln-fall { stroke: var(--soft); }
+    #ln-flat { stroke: var(--paper); }
+    #ln-rise { stroke: var(--amber); }
+    .end { position: absolute; left: 80px; right: 80px; display: flex; align-items: baseline; justify-content: space-between; }
+    .end span { font-size: 34px; font-weight: 500; color: var(--soft); line-height: 1; display: flex; align-items: center; gap: 20px; }
+    .end i { width: 28px; height: 6px; background: currentColor; }
+    #end-rise i { color: var(--amber); } #end-flat i { color: var(--paper); } #end-fall i { color: var(--soft); }
+    .end b { font-size: 68px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    #end-rise b { color: var(--amber); }
+    #board-note { position: absolute; left: 80px; right: 80px; bottom: 64px; font-size: 28px; line-height: 1.35; color: var(--soft); }
+  </style>
+  <div id="root" data-composition-id="board-portrait" data-width="1080" data-height="1350">
+    <h1 id="board-title">Same money, three markets</h1>
+    <p id="board-month">Year <b id="board-year">0</b> of 5</p>
+    <svg id="board-chart" viewBox="0 0 1080 1350" aria-hidden="true" data-layout-ignore><g transform="translate(0,-40)">
+      <line x1="150" x2="1000" y1="735.6" y2="735.6" class="g"/><text x="132" y="745.6" class="gl" text-anchor="end">₹1L</text><line x1="150" x2="1000" y1="611.1" y2="611.1" class="g"/><text x="132" y="621.1" class="gl" text-anchor="end">₹2L</text><line x1="150" x2="1000" y1="486.7" y2="486.7" class="g"/><text x="132" y="496.7" class="gl" text-anchor="end">₹3L</text><line x1="150" x2="1000" y1="362.2" y2="362.2" class="g"/><text x="132" y="372.2" class="gl" text-anchor="end">₹4L</text>
+      <line x1="150" x2="1000" y1="860" y2="860" class="axis"/>
+      <polyline id="ln-fall" class="ln" pathLength="1" stroke-dasharray="1 1" points="150.0,797.8 164.2,791.9 178.3,786.0 192.5,780.1 206.7,774.3 220.8,768.5 235.0,762.8 249.2,757.0 263.3,751.3 277.5,745.6 291.7,740.0 305.8,734.4 320.0,728.8 334.2,723.2 348.3,717.7 362.5,712.1 376.7,706.7 390.8,701.2 405.0,695.8 419.2,690.4 433.3,685.0 447.5,679.7 461.7,674.3 475.8,669.0 490.0,663.8 504.2,658.5 518.3,653.3 532.5,648.1 546.7,643.0 560.8,637.8 575.0,632.7 589.2,627.6 603.3,622.6 617.5,617.5 631.7,612.5 645.8,607.5 660.0,602.6 674.2,597.6 688.3,592.7 702.5,587.9 716.7,583.0 730.8,578.2 745.0,573.3 759.2,568.6 773.3,563.8 787.5,559.0 801.7,554.3 815.8,549.6 830.0,545.0 844.2,540.3 858.3,535.7 872.5,531.1 886.7,526.5 900.8,522.0 915.0,517.4 929.2,512.9 943.3,508.4 957.5,504.0 971.7,499.5 985.8,495.1 1000.0,490.7"/>
+      <polyline id="ln-flat" class="ln" pathLength="1" stroke-dasharray="1 1" points="150.0,797.8 164.2,791.6 178.3,785.3 192.5,779.1 206.7,772.9 220.8,766.7 235.0,760.4 249.2,754.2 263.3,748.0 277.5,741.8 291.7,735.6 305.8,729.3 320.0,723.1 334.2,716.9 348.3,710.7 362.5,704.4 376.7,698.2 390.8,692.0 405.0,685.8 419.2,679.6 433.3,673.3 447.5,667.1 461.7,660.9 475.8,654.7 490.0,648.4 504.2,642.2 518.3,636.0 532.5,629.8 546.7,623.6 560.8,617.3 575.0,611.1 589.2,604.9 603.3,598.7 617.5,592.4 631.7,586.2 645.8,580.0 660.0,573.8 674.2,567.6 688.3,561.3 702.5,555.1 716.7,548.9 730.8,542.7 745.0,536.4 759.2,530.2 773.3,524.0 787.5,517.8 801.7,511.6 815.8,505.3 830.0,499.1 844.2,492.9 858.3,486.7 872.5,480.4 886.7,474.2 900.8,468.0 915.0,461.8 929.2,455.6 943.3,449.3 957.5,443.1 971.7,436.9 985.8,430.7 1000.0,424.4"/>
+      <polyline id="ln-rise" class="ln" pathLength="1" stroke-dasharray="1 1" points="150.0,797.8 164.2,791.1 178.3,784.5 192.5,777.7 206.7,771.0 220.8,764.1 235.0,757.3 249.2,750.4 263.3,743.4 277.5,736.4 291.7,729.4 305.8,722.3 320.0,715.1 334.2,708.0 348.3,700.7 362.5,693.4 376.7,686.1 390.8,678.7 405.0,671.3 419.2,663.8 433.3,656.3 447.5,648.7 461.7,641.1 475.8,633.4 490.0,625.7 504.2,617.9 518.3,610.0 532.5,602.1 546.7,594.2 560.8,586.2 575.0,578.2 589.2,570.1 603.3,561.9 617.5,553.7 631.7,545.4 645.8,537.1 660.0,528.7 674.2,520.3 688.3,511.8 702.5,503.3 716.7,494.7 730.8,486.0 745.0,477.3 759.2,468.5 773.3,459.7 787.5,450.8 801.7,441.9 815.8,432.9 830.0,423.8 844.2,414.7 858.3,405.5 872.5,396.2 886.7,386.9 900.8,377.5 915.0,368.1 929.2,358.6 943.3,349.0 957.5,339.4 971.7,329.7 985.8,319.9 1000.0,310.1"/>
+    </g></svg>
+    <div id="end-rise" class="end" style="top: 890px"><span><i></i>Rising, 8% a year</span><b id="v-rise">₹50,000</b></div>
+    <div id="end-flat" class="end" style="top: 985px"><span><i></i>Flat, 0%</span><b id="v-flat">₹50,000</b></div>
+    <div id="end-fall" class="end" style="top: 1080px"><span><i></i>Falling, −6% a year</span><b id="v-fall">₹50,000</b></div>
+    <p id="board-note">₹50,000 now, then ₹5,000 a month for 5 years. Illustration only, not an offer or forecast.</p>
+  </div>
+  <script>
+    const VALS = {"fall": [50000, 54750, 59476, 64179, 68858, 73514, 78146, 82755, 87342, 91905, 96445, 100963, 105458, 109931, 114381, 118809, 123215, 127599, 131961, 136302, 140620, 144917, 149192, 153446, 157679, 161891, 166081, 170251, 174400, 178528, 182635, 186722, 190788, 194834, 198860, 202866, 206851, 210817, 214763, 218689, 222596, 226483, 230350, 234199, 238028, 241838, 245628, 249400, 253153, 256888, 260603, 264300, 267979, 271639, 275280, 278904, 282510, 286097, 289667, 293218, 296752], "flat": [50000, 55000, 60000, 65000, 70000, 75000, 80000, 85000, 90000, 95000, 100000, 105000, 110000, 115000, 120000, 125000, 130000, 135000, 140000, 145000, 150000, 155000, 160000, 165000, 170000, 175000, 180000, 185000, 190000, 195000, 200000, 205000, 210000, 215000, 220000, 225000, 230000, 235000, 240000, 245000, 250000, 255000, 260000, 265000, 270000, 275000, 280000, 285000, 290000, 295000, 300000, 305000, 310000, 315000, 320000, 325000, 330000, 335000, 340000, 345000, 350000], "rise": [50000, 55333, 60702, 66107, 71548, 77025, 82538, 88088, 93676, 99300, 104962, 110662, 116400, 122176, 127990, 133843, 139736, 145667, 151638, 157649, 163700, 169792, 175924, 182096, 188310, 194566, 200863, 207202, 213583, 220007, 226474, 232984, 239537, 246134, 252775, 259460, 266190, 272964, 279784, 286649, 293560, 300517, 307521, 314571, 321668, 328812, 336005, 343245, 350533, 357870, 365256, 372691, 380175, 387710, 395294, 402930, 410616, 418353, 426142, 433983, 441877]};
+    const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+    const DRAW_IN = 0.4, DRAW = 5.4, OUT = 9.2;
+    const tl = gsap.timeline({ paused: true });
+    // Lines draw month by month at constant speed: progress is the point.
+    ["fall", "flat", "rise"].forEach((k) => {
+      tl.fromTo("#ln-" + k, { attr: { "stroke-dashoffset": 1 }, opacity: 1 }, { attr: { "stroke-dashoffset": 0 }, duration: DRAW, ease: "none" }, DRAW_IN);
+    });
+    // Labels ride the line ends' final rows; values count with the drawn month.
+    const clock = { m: 0 };
+    tl.fromTo(clock, { m: 0 }, {
+      m: 60, duration: DRAW, ease: "none",
+      onUpdate: () => {
+        const i = Math.round(clock.m);
+        document.getElementById("board-year").textContent = String(Math.floor(i / 12));
+        ["fall", "flat", "rise"].forEach((k) => (document.getElementById("v-" + k).textContent = inr.format(VALS[k][i])));
+      },
+    }, DRAW_IN);
+    tl.fromTo(".end", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.6, ease: "expo.out", stagger: 0.08 }, DRAW_IN + DRAW - 0.5);
+    // Leave clean, shorter than the arrival, back to the empty board for a seamless loop.
+    tl.to([".ln", ".end"], { opacity: 0, duration: 0.35, ease: "power3.in" }, OUT);
+    tl.set(clock, { m: 0 }, OUT + 0.36);
+    tl.call(() => {
+      document.getElementById("board-year").textContent = "0";
+    }, null, OUT + 0.37);
+    window.__timelines["board-portrait"] = tl;
+  </script>
+</template>

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Chivo_Mono } from "next/font/google";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteNav } from "../components/SiteNav";
@@ -11,6 +11,9 @@ export const metadata: Metadata = {
   description:
     "Digital gold and silver, ETFs and bonds in one place, in rupees, through authorised partners. Scenarios, not promises.",
 };
+
+// Browser bar matches the paper on phones.
+export const viewport: Viewport = { themeColor: "#eceff3" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
+  images: { formats: ["image/avif", "image/webp"] },
   // Workspace packages ship TypeScript source.
   transpilePackages: ["@ws/api", "@ws/db", "@ws/domain"],
   // PGlite loads WASM from its own package folder: keep it out of the bundle.
