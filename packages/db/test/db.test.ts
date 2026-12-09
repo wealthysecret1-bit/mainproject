@@ -4,6 +4,7 @@ import {
   appendAudit,
   applyVerifiedPaymentUpdate,
   checkProductGate,
+  createPgliteDb,
   migrate,
   postJournal,
   recordProviderEvent,
@@ -25,6 +26,35 @@ const line = (accountCode: string, direction: "debit" | "credit", amount: bigint
 describe("migrations", () => {
   it("are idempotent", async () => {
     expect(await migrate(db)).toEqual([]);
+  });
+
+  it("leave no public table without row level security", async () => {
+    const open = await db.query<{ relname: string }>(
+      `SELECT c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+       WHERE n.nspname = 'public' AND c.relkind = 'r' AND NOT c.relrowsecurity`,
+    );
+    // schema_migrations is created by migrate() itself, before 0003 runs on a fresh DB, so it is covered too.
+    expect(open.map((r) => r.relname)).toEqual([]);
+  });
+
+  it("shut Supabase's public API roles out of every table", async () => {
+    const sb = await createPgliteDb();
+    try {
+      // What a Supabase project grants these roles before our migrations run.
+      await sb.exec(`
+        CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN;
+        GRANT USAGE ON SCHEMA public TO anon, authenticated;
+        ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated;
+        ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated;`);
+      await migrate(sb);
+      await sb.exec(`CREATE TABLE public.added_later (id int)`);
+      for (const role of ["anon", "authenticated"]) {
+        await expect(sb.transaction((tx) => tx.exec(`SET LOCAL ROLE ${role}; SELECT * FROM payments`))).rejects.toThrow(/permission denied/);
+        await expect(sb.transaction((tx) => tx.exec(`SET LOCAL ROLE ${role}; SELECT * FROM added_later`))).rejects.toThrow(/permission denied/);
+      }
+    } finally {
+      await sb.close();
+    }
   });
 });
 
