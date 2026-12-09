@@ -1,0 +1,12 @@
+{
+  "name": "@ws/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@ws/domain": "*",
+    "postgres": "^3.4.0"
+  }
+}

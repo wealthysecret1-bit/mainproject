@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+.pglite/
+coverage/
+.DS_Store
+*.pdf
+.next
+.taste-skill
+apps/web/AGENTS.md
+.hallmark/
+media/*/renders/
+media/*/.hyperframes/
+.playwright-mcp/
