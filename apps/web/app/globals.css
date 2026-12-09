@@ -4,6 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: P and S, a calculator hero fits any fintech; made the figure itself the sign (amber board digits that tick to the server's answer) and told the page as the four records an order passes through */
 /* Hallmark · waive 64 · Chivo Mono sets every label, caption and table head · mono is the Wayfind material, the board face of this markets page */
 /* Hallmark · waive 44c · the Calculators and Disclosures pages open on a short heading and the first calculator or clause inside the first screen · each page is a reference list, so the illustrations and disclosures start at once */
+/* Hallmark · waive 72 · the Plain answers questions and the Assumptions and formula panels keep their closed answers in the page · Chrome reports a box for closed details content, and hiding it with display none would stop find-in-page from opening the answer */
 /* Hallmark · waive 28b · the scenario film video has its poster as the film-frame background, a 4:5 still on phones and a 16:9 still on desktop · one poster attribute cannot switch by screen width */
 /* Hallmark · dismissed 23 · amber display figures sit only on the ink plates · Wayfind sets figures on ink in amber, the board's own colour for a number */
 @import url("./tokens.css");
@@ -164,6 +165,10 @@ h1 {
   list-style: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+/* Chrome still lays out closed details content off-screen; the menu needs no find-in-page, so drop it */
+.nav-menu:not([open]) > .nav-menu-panel {
+  display: none;
 }
 .nav-menu summary::-webkit-details-marker {
   display: none;
@@ -441,6 +446,20 @@ h1 {
   min-height: 44px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  list-style: none;
+}
+.inst-more summary::-webkit-details-marker {
+  display: none;
+}
+.inst-more summary::after {
+  content: "+";
+  font-weight: 400;
+  font-size: var(--text-lg);
+}
+.inst-more[open] summary::after {
+  content: "−";
 }
 .inst-more summary:focus-visible {
   outline: 2px solid var(--color-focus);
@@ -660,11 +679,6 @@ h1 {
   color: var(--color-ink);
 }
 
-/* closed disclosure panels take no layout space (Chrome otherwise keeps their box) */
-details:not([open]) > :not(summary) {
-  display: none;
-}
-
 /* ── sections ── */
 .sec {
   padding-block: var(--section-gap);
@@ -784,11 +798,11 @@ details:not([open]) > :not(summary) {
   display: grid;
   align-content: center;
   gap: var(--space-md);
-  min-height: 46svh;
+  min-height: 30svh;
   border-top: var(--rule-bar) solid var(--color-ink-rule);
 }
 .route-stage:first-child {
-  min-height: 40svh;
+  min-height: 28svh;
   align-content: start;
   padding-top: var(--space-xl);
 }
@@ -836,11 +850,12 @@ html:not(.js) .route-stage h3 {
 }
 .scn-plate {
   display: grid;
-  align-content: space-between;
+  grid-template-rows: 1fr auto auto; /* the rows take the panel's spare height, not a gap under them */
   padding: var(--space-xl);
 }
 .scn-rows {
   display: grid;
+  align-content: space-around;
   gap: var(--space-xl);
   margin: 0;
   padding: 0;
@@ -1022,13 +1037,10 @@ html:not(.js) .route-stage h3 {
   height: 100%;
   object-fit: cover;
 }
-.film figcaption {
+.film-ctl {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  font-size: var(--text-sm);
-  color: var(--color-on-ink-2);
+  justify-content: flex-end;
+  min-height: 44px;
 }
 .film .btn-small {
   flex: none;

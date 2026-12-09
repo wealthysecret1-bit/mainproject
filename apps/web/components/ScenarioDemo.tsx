@@ -60,7 +60,7 @@ export function ScenarioDemo({ showLink = true }: { showLink?: boolean }) {
           {ROWS.map((row, i) => (
             <li className={`scn-row scn-${row.key}`} key={row.key}>
               <span className="plate-k">{row.name}</span>
-              <Flap className="fig-l" text={r ? formatPaise(r.outputs[row.key]) : "₹0"} />
+              <Flap className="fig-l" text={r ? formatPaise(r.outputs[row.key]) : "—"} />
               <span className="track" aria-hidden="true">
                 <span className="track-fill" style={{ transform: `scaleX(${(values[i] ?? 0) / max})` }} />
                 <span className="track-mark" style={{ transform: `translateX(${(invested / max) * 100}%)` }} />
@@ -70,7 +70,7 @@ export function ScenarioDemo({ showLink = true }: { showLink?: boolean }) {
         </ul>
         <p className="scn-invested">
           <span className="key-mark" aria-hidden="true" />
-          You put in <Flap className="fig-s" text={r ? formatPaise(r.outputs.totalInvested) : "₹0"} />
+          You put in <Flap className="fig-s" text={r ? formatPaise(r.outputs.totalInvested) : "—"} />
         </p>
         <PlateFoot r={r} fallback="Illustration only. Not an offer." error={state.status === "error" ? state.message : undefined} />
       </div>

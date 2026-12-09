@@ -48,14 +48,14 @@ export function FilmLoop({ wide, tall, label }: { wide: Cut; tall: Cut; label: s
           <source src={wide.src} type="video/mp4" />
         </video>
       </div>
-      <figcaption>
-        <span>{label}</span>
+      {/* The film carries its own note; the label stays on the video for screen readers. */}
+      <div className="film-ctl">
         {canPlay && (
           <button type="button" className="btn btn-small" onClick={toggle} aria-pressed={held}>
             {held ? "Play" : "Pause"}
           </button>
         )}
-      </figcaption>
+      </div>
     </figure>
   );
 }

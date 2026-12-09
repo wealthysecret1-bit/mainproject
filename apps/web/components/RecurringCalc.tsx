@@ -96,11 +96,11 @@ export function RecurringCalc({ full = false }: { full?: boolean }) {
         <div className="plate-figs" aria-live="polite">
           <div className="plate-main">
             <span className="plate-k">Illustrative value</span>
-            <Flap className="fig-xl" text={r ? formatPaise(r.outputs.estimatedValue) : "₹0"} />
+            <Flap className="fig-xl" text={r ? formatPaise(r.outputs.estimatedValue) : "—"} />
           </div>
           <div>
             <span className="plate-k">You put in</span>
-            <Flap className="fig-m" text={r ? formatPaise(r.outputs.totalContributions) : "₹0"} />
+            <Flap className="fig-m" text={r ? formatPaise(r.outputs.totalContributions) : "—"} />
           </div>
         </div>
         <PlateFoot r={r} fallback="Illustration only. Not an offer." error={state.status === "error" ? state.message : undefined} />

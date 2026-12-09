@@ -64,11 +64,11 @@ export function FixedRateCalc() {
         <div className="plate-figs" aria-live="polite">
           <div className="plate-main">
             <span className="plate-k">Arithmetic total</span>
-            <Flap className="fig-xl" text={r ? formatPaise(r.outputs.maturityValue) : "₹0"} />
+            <Flap className="fig-xl" text={r ? formatPaise(r.outputs.maturityValue) : "—"} />
           </div>
           <div>
             <span className="plate-k">Arithmetic interest</span>
-            <Flap className="fig-m" text={r ? formatPaise(r.outputs.totalInterest) : "₹0"} />
+            <Flap className="fig-m" text={r ? formatPaise(r.outputs.totalInterest) : "—"} />
           </div>
         </div>
         <PlateFoot r={r} fallback="Not available. Illustration only." error={state.status === "error" ? state.message : undefined} />

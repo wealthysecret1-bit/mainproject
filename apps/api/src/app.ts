@@ -123,7 +123,22 @@ const calculators = {
   },
 } as const;
 
+const CALC_LIMIT_PER_MINUTE = 120; // generous: Indian mobile carriers put many people behind one IP
+
 async function calculatorRoutes(app: FastifyInstance, deps: AppDeps, now: () => Date) {
+  // Each call stores an illustration row, so cap it per IP to stop a script filling the database.
+  // shortcut: per-instance memory, so the real ceiling is limit × warm instances; move to the Vercel WAF or a shared store before launch.
+  const hits = new Map<string, { n: number; resetAt: number }>();
+  app.addHook("onRequest", async (req, reply) => {
+    const t = now().getTime();
+    if (hits.size > 10_000) for (const [k, v] of hits) if (v.resetAt <= t) hits.delete(k);
+    let h = hits.get(req.ip);
+    if (!h || h.resetAt <= t) hits.set(req.ip, (h = { n: 0, resetAt: t + 60_000 }));
+    if (++h.n > CALC_LIMIT_PER_MINUTE) {
+      return reply.code(429).header("retry-after", String(Math.ceil((h.resetAt - t) / 1000))).send({ error: "Too many calculations. Try again in a minute." });
+    }
+  });
+
   app.post<{ Params: { type: string } }>("/:type", async (req, reply) => {
     const calc = calculators[req.params.type as keyof typeof calculators];
     if (!calc) return reply.code(404).send({ error: "unknown calculator" });
@@ -138,7 +153,7 @@ async function calculatorRoutes(app: FastifyInstance, deps: AppDeps, now: () => 
       throw err;
     }
 
-    const id = `ILL-${now().toISOString().slice(0, 10).replaceAll("-", "")}-${randomBytes(4).toString("hex").toUpperCase()}`;
+    const id = `ILL-${now().toISOString().slice(0, 10).replaceAll("-", "")}-${randomBytes(6).toString("hex").toUpperCase()}`;
     const body = jsonSafe({ id, ...illustration });
     await deps.db.query(
       `INSERT INTO illustrations (id, formula_id, formula_version, inputs, outputs, assumptions, labels, computed_at, created_by)

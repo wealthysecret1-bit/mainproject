@@ -112,6 +112,22 @@ describe("ledger invariants (enforced by Postgres)", () => {
     const rows = await db.query(`SELECT 1 FROM ledger_entries`);
     expect(rows).toHaveLength(4); // original preserved + reversal
   });
+
+  it("staff corrections need a second person to approve them", async () => {
+    const maker = await seedStaff(db, "FIN-MKR", ["finance_maker"]);
+    const post = (id: string) =>
+      db.transaction((tx) =>
+        postJournal(tx, { journalType: "t", description: "t", referenceType: "r", referenceId: id, postedBy: "s", lines: [line("GATEWAY_RECEIVABLE", "debit", 5n), line("FEE_REVENUE", "credit", 5n)] }),
+      );
+    const a = await post("self");
+    await expect(
+      db.transaction((tx) => reverseJournal(tx, { journalId: a.journalId, reason: "r", postedBy: `staff:${maker}`, approvedBy: maker })),
+    ).rejects.toThrow(/check/i);
+    const b = await post("unapproved");
+    await expect(
+      db.transaction((tx) => reverseJournal(tx, { journalId: b.journalId, reason: "r", postedBy: `staff:${maker}` })),
+    ).rejects.toThrow(/check/i);
+  });
 });
 
 describe("audit log", () => {
@@ -236,6 +252,15 @@ describe("provider events and payments", () => {
     expect(again.outcome).toBe("already_in_state");
     const journals = await db.query(`SELECT 1 FROM ledger_journals`);
     expect(journals).toHaveLength(1);
+  });
+
+  it("a provider reversal cancels the money it had recorded as received", async () => {
+    const customer = await setupPayment();
+    await db.transaction((tx) => applyVerifiedPaymentUpdate(tx, update));
+    const r = await db.transaction((tx) => applyVerifiedPaymentUpdate(tx, { ...update, newState: "reversed", sourceEventId: "evt_rev" }));
+    expect(r).toMatchObject({ outcome: "applied", to: "reversed" });
+    expect(await accountBalance(db, "CUSTOMER_FUNDS_PAYABLE", customer)).toBe(0n);
+    expect(await accountBalance(db, "GATEWAY_RECEIVABLE", customer)).toBe(0n);
   });
 
   it("rejects amount mismatch, unknown refs and illegal transitions", async () => {

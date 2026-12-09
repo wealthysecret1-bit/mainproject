@@ -21,6 +21,8 @@ async function handle(req: Request): Promise<Response> {
     method: req.method as "GET",
     url: (url.pathname.replace(/^\/api/, "") || "/") + url.search,
     headers: Object.fromEntries(req.headers),
+    // Vercel's edge sets x-forwarded-for (clients cannot spoof it there); the API rate-limits on this.
+    remoteAddress: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "127.0.0.1",
     // Raw bytes, untouched: webhook signatures are computed over the exact body.
     ...(hasBody ? { payload: Buffer.from(await req.arrayBuffer()) } : {}),
   });

@@ -145,7 +145,7 @@ export default function Home() {
               <div className="pic-pair">
                 <figure className="pic">
                   <div className="frame frame-sq" data-slot="coin-gold" data-alt="A historic Indian gold coin">
-                    <Image src="/img/gold-dinar.jpg" alt="A Gupta-era gold dinar showing a horseman" fill sizes="(max-width: 60rem) 50vw, 280px" style={{ objectPosition: "22% 50%" }} />
+                    <Image src="/img/gold-dinar-horseman.jpg" alt="A Gupta-era gold dinar showing a horseman" fill sizes="(max-width: 60rem) 50vw, 280px" />
                   </div>
                   <figcaption>Gold dinar, Gupta period, 5th century.</figcaption>
                 </figure>

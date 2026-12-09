@@ -77,7 +77,8 @@ export async function postJournal(tx: Sql, input: PostJournalInput): Promise<{ j
 /** Corrections never edit history: post the exact opposite journal, linked, with reason and approver. */
 export async function reverseJournal(
   tx: Sql,
-  args: { journalId: string; reason: string; postedBy: string; approvedBy: string },
+  // approvedBy: required for staff (enforced by the DB); absent for provider-driven reversals.
+  args: { journalId: string; reason: string; postedBy: string; approvedBy?: string },
 ): Promise<string> {
   if (!args.reason.trim()) throw new Error("reversal requires a reason");
   const [orig] = await tx.query<{ journal_type: string; reference_type: string; reference_id: string }>(
@@ -96,7 +97,7 @@ export async function reverseJournal(
   const [journal] = await tx.query<{ id: string }>(
     `INSERT INTO ledger_journals (journal_type, description, reference_type, reference_id, reverses_journal_id, reason, posted_by, approved_by)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
-    [`${orig.journal_type}.reversal`, `Reversal of ${args.journalId}`, orig.reference_type, orig.reference_id, args.journalId, args.reason, args.postedBy, args.approvedBy],
+    [`${orig.journal_type}.reversal`, `Reversal of ${args.journalId}`, orig.reference_type, orig.reference_id, args.journalId, args.reason, args.postedBy, args.approvedBy ?? null],
   );
   await insertLines(tx, journal!.id, reversed);
   await appendAudit(tx, {
@@ -252,6 +253,17 @@ export async function applyVerifiedPaymentUpdate(tx: Sql, u: VerifiedPaymentUpda
         { accountCode: "CUSTOMER_FUNDS_PAYABLE", direction: "credit", amount: u.amount, currency: "INR", customerId: pay.customer_id },
       ],
     });
+  }
+
+  if (u.newState === "reversed") {
+    const [received] = await tx.query<{ id: string }>(
+      `SELECT id FROM ledger_journals
+       WHERE reference_type = 'payment' AND reference_id = $1 AND journal_type = 'payment.received' AND reverses_journal_id IS NULL`,
+      [pay.id],
+    );
+    if (received) {
+      await reverseJournal(tx, { journalId: received.id, reason: `provider reversal, event ${u.sourceEventId}`, postedBy: `provider:${u.provider}` });
+    }
   }
 
   await appendAudit(tx, {

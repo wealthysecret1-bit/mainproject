@@ -123,7 +123,7 @@ describe("calculators", () => {
     });
     expect(res.statusCode).toBe(201);
     const body = res.json();
-    expect(body.id).toMatch(/^ILL-20261209-[0-9A-F]{8}$/);
+    expect(body.id).toMatch(/^ILL-20261209-[0-9A-F]{12}$/);
     expect(body.outputs.maturityValue).toBe("11268250");
     expect(body.labels.join(" ")).toMatch(/not available/);
     const stored = await db.query(`SELECT 1 FROM illustrations WHERE id = $1`, [body.id]);
@@ -138,6 +138,15 @@ describe("calculators", () => {
     });
     expect(res.statusCode).toBe(201);
     expect(Object.keys(res.json().outputs).sort()).toEqual(["flat", "negative", "positive", "totalInvested"]);
+  });
+
+  it("caps calculator calls per IP per minute", async () => {
+    const call = (ip: string) => app.inject({ method: "POST", url: "/calculators/nope", remoteAddress: ip, payload: {} });
+    for (let i = 0; i < 120; i++) expect((await call("10.0.0.1")).statusCode).toBe(404);
+    const blocked = await call("10.0.0.1");
+    expect(blocked.statusCode).toBe(429);
+    expect(blocked.headers["retry-after"]).toBe("60");
+    expect((await call("10.0.0.2")).statusCode).toBe(404);
   });
 
   it("rejects invalid input with 400", async () => {
