@@ -37,7 +37,8 @@ export async function createPgliteDb(dataDir?: string): Promise<Db> {
 /** Real Postgres (Supabase / RDS). */
 export async function createPostgresDb(url: string): Promise<Db> {
   const { default: postgres } = await import("postgres");
-  const sql = postgres(url, { max: 10, prepare: true, types: { bigint: postgres.BigInt } });
+  // prepare:false so transaction-mode poolers (Supabase, Neon pooled) work; idle_timeout frees conns between invocations.
+  const sql = postgres(url, { max: 10, prepare: false, idle_timeout: 20, types: { bigint: postgres.BigInt } });
   return {
     async query<T>(text: string, params: unknown[] = []) {
       return (await sql.unsafe(text, params as never[])) as unknown as T[];

@@ -1,14 +1,17 @@
 import type { NextConfig } from "next";
 
-// The browser only ever talks to this origin; /api/* is proxied to the API server.
-// API_URL is server-side config, never shipped to the browser.
-const apiUrl = process.env.API_URL ?? "http://127.0.0.1:3001";
-
+// The API runs in-process via app/api/[...path]/route.ts; DATABASE_URL and secrets stay server-side.
 const config: NextConfig = {
   poweredByHeader: false,
   devIndicators: false,
-  async rewrites() {
-    return [{ source: "/api/:path*", destination: `${apiUrl}/:path*` }];
+  // Workspace packages ship TypeScript source.
+  transpilePackages: ["@ws/api", "@ws/db", "@ws/domain"],
+  // PGlite loads WASM from its own package folder: keep it out of the bundle.
+  serverExternalPackages: ["@electric-sql/pglite"],
+  // Workspace packages use NodeNext ".js" specifiers for ".ts" files; Turbopack cannot map them, so builds use webpack.
+  webpack(cfg) {
+    cfg.resolve.extensionAlias = { ".js": [".ts", ".js"] };
+    return cfg;
   },
 };
 

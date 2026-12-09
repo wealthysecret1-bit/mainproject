@@ -3,12 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev -p 3000",
-    "build": "next build",
+    "dev": "next dev --webpack -p 3000",
+    "build": "next build --webpack",
     "start": "next start -p 3000",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "vercel-build": "tsx ../../packages/db/src/migrate-cli.ts && next build --webpack"
   },
   "dependencies": {
+    "@ws/api": "*",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

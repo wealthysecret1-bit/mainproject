@@ -121,6 +121,7 @@ Legal entity + role per product · which categories in launch scope · partners:
 Done (2026-12-09): monorepo (npm workspaces, TS strict, vitest), `packages/domain`, `packages/db` (migrations 0001–0002, PGlite local / postgres.js prod), `apps/api` (health, signed payment webhooks via sandbox adapter, calculators w/ stored illustration IDs). 67 tests green.
 Conventions: money = bigint paise, JSON as string. SQL parameterised only. New rule → domain fn + DB constraint where possible + test. Audit write in same tx as change. Invalid-signature webhooks never stored.
 Done (2026-12-09): `apps/web` Next.js 16 public site (home w/ live recurring calc + scenarios, calculators page, disclosures). Calls API via /api rewrite; zero logic in frontend. Design: tasteskill direction "product performs"; picture credits in footer.
+Done (2026-12-09): Vercel ready. One Next project (root `apps/web`, region bom1); Fastify API runs in-process via `app/api/[[...path]]/route.ts` (inject); migrations run in `vercel-build`; webpack build (NodeNext `.js` imports). Not yet deployed.
 Next: auth (OTP + staff MFA; provider TBD), customers/consent API, catalogue admin + approval workflow API, KYC/bank-verify sandbox adapters, worker (pg-boss), admin app, CI. Before launch: replace sample receipt values, publish partner names + grievance officer.
 
 # CLAUDE.md

@@ -2,13 +2,19 @@
   "name": "wealthysecret",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/*", "apps/*"],
-  "engines": { "node": ">=22" },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -b",
     "dev:api": "npm run dev -w @ws/api",
-    "dev:web": "npm run dev -w @ws/web"
+    "dev:web": "npm run dev -w @ws/web",
+    "db:migrate": "tsx packages/db/src/migrate-cli.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

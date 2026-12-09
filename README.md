@@ -7,15 +7,24 @@ Planning spec: `../WealthySecret_PRD_v1.3.pdf`. Compressed brief + rules: `CLAUD
 npm install
 npm test            # all tests (embedded Postgres, no Docker needed)
 npm run typecheck
-cp .env.example .env && npm run dev:api   # API on :3001, embedded Postgres in memory
-npm run dev:web                            # web on :3000 (needs the API running)
+npm run dev:web    # site + API on :3000 (API runs in-process at /api, embedded Postgres)
+npm run dev:api    # optional: API alone on :3001
 ```
 Set `PGLITE_DIR=.pglite` to persist local data, or `DATABASE_URL` for real Postgres (Supabase, ap-south-1).
 
 ## Layout
 - `packages/domain` – pure rules: money (bigint paise), state machines, product gate, ledger, webhook checks, roles, disclosures, calculators.
 - `packages/db` – SQL migrations + repository. Postgres enforces: append-only hash-chained audit log, append-only balanced ledger, immutable provider events, unique webhook ids, 1% plan cannot launch without legal opinion, dual-control approvals.
-- `apps/web` – Next.js customer site: home, calculators, disclosures. No business logic: calculators call the API through the `/api/*` proxy (`API_URL`, server-side only). Picture credits in `apps/web/assets/credits.json` and the footer.
+- `apps/web` – Next.js customer site: home, calculators, disclosures. No business logic: `app/api/[[...path]]/route.ts` runs the Fastify API in-process at `/api/*`. Picture credits in `apps/web/assets/credits.json` and the footer.
 - `apps/api` – Fastify REST: `/health`, `/webhooks/payments/:provider` (signed, replay-safe), `/calculators/:type`.
+
+## Deploy (Vercel)
+One Vercel project, Next.js, with the API inside it as one function.
+1. Import the repo on Vercel. Set **Root Directory** to `apps/web`. Leave the rest at the defaults; `apps/web/vercel.json` sets the build command and region (`bom1`, Mumbai).
+2. Add Postgres from the Vercel Marketplace (Neon or Supabase) in region `ap-south-1`. Use the **pooled** connection string as `DATABASE_URL` for Production and Preview. Give Preview its own database or branch, because every build runs migrations.
+3. Do not set `WEBHOOK_SECRET_PAYMENTS_SANDBOX` on Vercel: Vercel runs with `NODE_ENV=production`, and the API refuses the sandbox provider there.
+4. Deploy. `npm run vercel-build` applies pending migrations (`packages/db/migrations`), then runs `next build --webpack`. A production build fails if `DATABASE_URL` is missing.
+
+Builds use webpack, not Turbopack: the workspace packages import `.ts` files through NodeNext `.js` specifiers, and only webpack's `extensionAlias` maps those.
 
 No live money: only a sandbox payment adapter exists, and it is refused in production.

@@ -28,7 +28,7 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
 
   app.get("/", async () => ({
     service: "wealthysecret-api",
-    note: "API only. Web UI not built yet.",
+    note: "API only. The web app serves it under /api.",
     endpoints: {
       "GET /health": "liveness + DB check",
       "POST /calculators/fixed-rate": "illustration (fixed-return plan not available)",
